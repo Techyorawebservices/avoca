@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVOCA – Premium Beauty Parlour & Bridal Studio | Jubilee Hills, Hyderabad</title>
+    <meta name="description" content="AVOCA is a premium beauty parlour and bridal studio in Jubilee Hills, Hyderabad. Discover luxury hair, skin, nail, spa treatments and exclusive bridal packages.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --pink: #e91e8c;
+            --pink-light: #f472b6;
+            --pink-dark: #c2185b;
+            --pink-glow: rgba(233, 30, 140, 0.3);
+            --blue-dark: #0a1628;
+            --blue-deep: #0f1d32;
+            --blue-mid: #1a2d4a;
+            --blue-light: #243b5e;
+            --white: #ffffff;
+            --off-white: #f8f6f9;
+            --gray-light: #e8e0e8;
+            --gray: #9ca3af;
+            --glass-bg: rgba(15, 29, 50, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-light: rgba(255, 255, 255, 0.05);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--blue-dark);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--blue-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--pink-light); }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.4s ease;
+        }
+        .header.scrolled {
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 10px 0;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 4px;
+        }
+        .logo span { color: var(--pink); }
+        .nav-desktop { display: flex; align-items: center; gap: 32px; }
+        .nav-desktop a {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-desktop a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 2px;
+            background: var(--pink);
+            transition: width 0.3s;
+        }
+        .nav-desktop a:hover { color: var(--white); }
+        .nav-desktop a:hover::after { width: 100%; }
+        .btn-book {
+            background: var(--pink);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px var(--pink-glow);
+        }
+        .btn-book:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--pink-glow);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 28px; height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Off-canvas Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 300px; height: 100vh;
+            background: rgba(10, 22, 40, 0.97);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 1050;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0;
+            border-left: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(233, 30, 140, 0.15);
+        }
+        .mobile-nav-header .logo {
+            font-size: 1.5rem;
+        }
+        .mobile-nav-close {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: rgba(233, 30, 140, 0.12);
+            border: 1px solid rgba(233, 30, 140, 0.25);
+            color: var(--pink-light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .mobile-nav-close:hover {
+            background: var(--pink);
+            color: var(--white);
+            border-color: var(--pink);
+        }
+        .mobile-nav-body {
+            padding: 24px 28px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .mobile-nav a {
+            display: block;
+            color: var(--pink-light);
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(233, 30, 140, 0.1);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .mobile-nav a:hover { color: var(--white); padding-left: 10px; }
+        .mobile-nav-footer {
+            padding: 20px 28px;
+            border-top: 1px solid rgba(233, 30, 140, 0.15);
+        }
+        .mobile-nav-footer .btn-book {
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            font-size: 0.9rem;
+        }
+        .mobile-nav-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            justify-content: center;
+        }
+        .mobile-nav-social a {
+            width: 42px; height: 42px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 0;
+            border-bottom: none;
+        }
+        .mobile-nav-social a:hover {
+            background: var(--pink);
+            color: var(--white);
+            border-color: var(--pink);
+            padding-left: 0;
+        }
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: auto; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,22,40,0.88), rgba(15,29,50,0.75)),
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--pink-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-60px, 40px) scale(1.2); }
+        }
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding-top: 80px;
+        }
+        .hero-content h1 {
+            font-size: 3.8rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .hero-content h1 em {
+            color: var(--pink);
+            font-style: italic;
+        }
+        .hero-content p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1.1rem;
+            margin-bottom: 36px;
+            max-width: 480px;
+            line-height: 1.8;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--pink);
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 24px var(--pink-glow);
+        }
+        .btn-primary:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--pink-glow);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-outline:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+            background: rgba(233,30,140,0.05);
+        }
+        .hero-image {
+            position: relative;
+        }
+        .hero-image img {
+            border-radius: 200px 200px 30px 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+        }
+        .hero-badge {
+            position: absolute;
+            bottom: -20px; left: -30px;
+            background: rgba(10,22,40,0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 20px 28px;
+            border-radius: 16px;
+            color: var(--white);
+            text-align: center;
+        }
+        .hero-badge .rating { font-size: 2rem; color: var(--pink); font-family: 'Playfair Display', serif; }
+        .hero-badge .reviews { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+        .hero-badge .stars { color: #fbbf24; font-size: 0.85rem; margin-top: 4px; }
+
+        /* ===== SECTION COMMONS ===== */
+        .section { padding: 100px 0; }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--pink);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .section-label::before {
+            content: '';
+            width: 40px; height: 1px;
+            background: var(--pink);
+        }
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--blue-dark);
+            margin-bottom: 20px;
+        }
+        .section-title em { color: var(--pink); font-style: italic; }
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+        .section-dark { background: var(--blue-dark); }
+        .section-dark .section-title { color: var(--white); }
+        .section-dark .section-subtitle { color: rgba(255,255,255,0.6); }
+        .section-dark .section-label { color: var(--pink-light); }
+        .section-pink-light { background: var(--off-white); }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image { position: relative; }
+        .about-image img {
+            border-radius: 20px;
+            height: 500px;
+            object-fit: cover;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(10,22,40,0.15);
+        }
+        .about-exp {
+            position: absolute;
+            bottom: -20px; right: -20px;
+            background: var(--pink);
+            color: var(--white);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px var(--pink-glow);
+        }
+        .about-exp .num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; }
+        .about-exp .txt { font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; }
+        .about-content .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--off-white);
+            border-radius: 12px;
+        }
+        .feature-item i { color: var(--pink); font-size: 1.1rem; }
+        .feature-item span { font-size: 0.85rem; font-weight: 500; color: var(--blue-dark); }
+
+        /* ===== TREATMENTS ===== */
+        .treatments-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .treatment-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+        .treatment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(233,30,140,0.15);
+            border-color: rgba(233,30,140,0.2);
+        }
+        .treatment-card .card-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        .treatment-card .card-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .treatment-card:hover .card-img img { transform: scale(1.1); }
+        .treatment-card .card-body { padding: 24px; }
+        .treatment-card .card-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px var(--pink-glow);
+        }
+        .treatment-card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--blue-dark); }
+        .treatment-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+        .treatment-card .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--pink);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 16px;
+            transition: gap 0.3s;
+        }
+        .treatment-card:hover .card-link { gap: 12px; }
+
+        /* ===== BRIDAL STUDIO ===== */
+        .bridal-section {
+            background: linear-gradient(135deg, rgba(10,22,40,0.92), rgba(15,29,50,0.88)),
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+        .bridal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .bridal-packages {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .bridal-pkg {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 24px 28px;
+            border-radius: 16px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .bridal-pkg:hover {
+            background: rgba(233,30,140,0.1);
+            border-color: rgba(233,30,140,0.3);
+            transform: translateX(8px);
+        }
+        .bridal-pkg h4 {
+            color: var(--pink-light);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .bridal-pkg p { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.7; }
+        .bridal-pkg .price {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-top: 8px;
+        }
+        .bridal-image { position: relative; }
+        .bridal-image img {
+            border-radius: 20px;
+            height: 520px;
+            object-fit: cover;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        .bridal-overlay-card {
+            position: absolute;
+            top: 20px; right: -20px;
+            background: var(--pink);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px var(--pink-glow);
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 16px;
+            margin-top: 50px;
+        }
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .gallery-item:hover img { transform: scale(1.15); }
+        .gallery-item::after {
+            content: '\f00e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            inset: 0;
+            background: rgba(10,22,40,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover::after { opacity: 1; }
+        .gallery-item:nth-child(1) { grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+        .gallery-item:nth-child(7) { grid-row: span 2; }
+        .gallery-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testi-container {
+            overflow: hidden;
+            margin-top: 50px;
+            position: relative;
+        }
+        .testi-track {
+            display: flex;
+            gap: 24px;
+            animation: testiScroll 35s linear infinite;
+        }
+        .testi-track:hover { animation-play-state: paused; }
+        @keyframes testiScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .testi-card {
+            min-width: 380px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(0,0,0,0.06);
+            flex-shrink: 0;
+        }
+        .testi-card .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--pink);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .testi-card p {
+            color: var(--blue-dark);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .testi-card .stars { color: #fbbf24; font-size: 0.85rem; margin-bottom: 16px; }
+        .testi-author { display: flex; align-items: center; gap: 12px; }
+        .testi-author img {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--pink-light);
+        }
+        .testi-author .name { font-weight: 600; font-size: 0.9rem; color: var(--blue-dark); }
+        .testi-author .role { font-size: 0.75rem; color: var(--gray); }
+
+        /* ===== PRICING ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 32px;
+            border: 1px solid rgba(0,0,0,0.06);
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card.featured {
+            border-color: var(--pink);
+            box-shadow: 0 20px 60px var(--pink-glow);
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px; right: -30px;
+            background: var(--pink);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 6px 40px;
+            transform: rotate(45deg);
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        .pricing-card .icon {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        .pricing-card h3 { font-size: 1.4rem; margin-bottom: 8px; color: var(--blue-dark); }
+        .pricing-card .price-tag {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin: 16px 0;
+        }
+        .pricing-card .price-tag span { font-size: 1rem; color: var(--gray); font-family: 'Poppins', sans-serif; }
+        .pricing-card ul { text-align: left; margin: 24px 0; }
+        .pricing-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            color: var(--blue-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-card li i { color: var(--pink); font-size: 0.75rem; }
+        .pricing-card .btn-price {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--pink);
+            background: transparent;
+            color: var(--pink);
+        }
+        .pricing-card .btn-price:hover {
+            background: var(--pink);
+            color: var(--white);
+        }
+        .pricing-card.featured .btn-price {
+            background: var(--pink);
+            color: var(--white);
+        }
+        .pricing-card.featured .btn-price:hover {
+            background: var(--pink-dark);
+        }
+
+        /* ===== EVENTS ===== */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .event-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.4s;
+        }
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+        .event-card .event-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .event-card .event-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .event-card:hover .event-img img { transform: scale(1.08); }
+        .event-date {
+            position: absolute;
+            top: 16px; left: 16px;
+            background: var(--pink);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .event-date .day { font-size: 1.3rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .event-date .month { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; }
+        .event-card .event-body { padding: 24px; }
+        .event-card .event-tag {
+            display: inline-block;
+            background: rgba(233,30,140,0.1);
+            color: var(--pink);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .event-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--blue-dark); }
+        .event-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+        .event-card .event-meta {
+            display: flex; align-items: center; gap: 16px;
+            margin-top: 16px; padding-top: 16px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            font-size: 0.8rem; color: var(--gray);
+        }
+        .event-card .event-meta i { color: var(--pink); }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .map-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 450px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 24px;
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+        .contact-item:hover {
+            border-color: rgba(233,30,140,0.2);
+            box-shadow: 0 8px 30px rgba(233,30,140,0.08);
+        }
+        .contact-item .c-icon {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-item h4 { font-size: 1rem; color: var(--blue-dark); margin-bottom: 4px; }
+        .contact-item p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .hours-grid span { font-size: 0.8rem; }
+        .hours-grid .day { color: var(--blue-dark); font-weight: 500; }
+        .hours-grid .time { color: var(--gray); }
+
+        /* ===== FLOATING ELEMENTS ===== */
+        .floating-social {
+            position: fixed;
+            bottom: 30px; right: 24px;
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .floating-social a {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .floating-social a:hover { transform: scale(1.15) translateX(-4px); }
+        .floating-social .social-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .floating-social .social-wa { background: #25D366; }
+        .floating-social .social-fb { background: #1877F2; }
+        .floating-social .social-yt { background: #FF0000; }
+
+        .enquiry-tab {
+            position: fixed;
+            left: 0; top: 50%;
+            transform: translateY(-50%);
+            z-index: 900;
+            cursor: pointer;
+            background: var(--pink);
+            color: var(--white);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            padding: 20px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 4px 0 20px var(--pink-glow);
+            transition: all 0.3s;
+        }
+        .enquiry-tab:hover {
+            padding-right: 18px;
+            background: var(--pink-dark);
+        }
+
+        /* Enquiry Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10,22,40,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.3s;
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+        .modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--off-white);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--blue-dark);
+            transition: all 0.3s;
+        }
+        .modal-close:hover { background: var(--pink); color: var(--white); }
+        .modal-box h2 { font-size: 1.8rem; color: var(--blue-dark); margin-bottom: 8px; }
+        .modal-box .modal-sub { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--blue-dark);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(0,0,0,0.12);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: var(--blue-dark);
+            transition: border-color 0.3s;
+            background: var(--off-white);
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--pink);
+            background: var(--white);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--pink);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover { background: var(--pink-dark); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--blue-dark);
+            padding: 80px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-about .logo { margin-bottom: 16px; font-size: 1.8rem; }
+        .footer-about p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.8; margin-bottom: 20px; }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a {
+            width: 42px; height: 42px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-social a:hover {
+            background: var(--pink);
+            color: var(--white);
+            border-color: var(--pink);
+            transform: translateY(-3px);
+        }
+        .footer h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0;
+            width: 30px; height: 2px;
+            background: var(--pink);
+        }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-links a:hover { color: var(--pink-light); padding-left: 6px; }
+        .footer-links a i { font-size: 0.6rem; color: var(--pink); }
+        .footer-contact-item {
+            display: flex; gap: 12px; align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .footer-contact-item i { color: var(--pink); margin-top: 4px; font-size: 0.9rem; }
+        .footer-contact-item p { color: rgba(255,255,255,0.5); font-size: 0.85rem; line-height: 1.7; }
+        .footer-bottom {
+            text-align: center;
+            padding: 24px 0;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.8rem;
+        }
+        .footer-bottom a {
+            color: rgba(255,255,255,0.5);
+            transition: color 0.3s;
+        }
+        .footer-bottom a:hover { color: var(--pink); }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 100px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--blue-dark);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast i { color: #22c55e; margin-right: 8px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-desktop { display: none; }
+            .header .btn-book { display: none; }
+            .hamburger { display: flex; }
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin: 0 auto 36px; }
+            .hero-buttons { justify-content: center; }
+            .hero-image img { height: 400px; max-width: 350px; margin: 0 auto; }
+            .hero-badge { left: 50%; transform: translateX(-50%); bottom: -20px; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image { order: -1; }
+            .about-image img { height: 350px; }
+            .about-exp { right: 20px; bottom: -16px; }
+            .treatments-grid { grid-template-columns: repeat(2, 1fr); }
+            .bridal-grid { grid-template-columns: 1fr; }
+            .bridal-image { order: -1; }
+            .bridal-image img { height: 350px; }
+            .bridal-overlay-card { right: 20px; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 160px; }
+            .gallery-item:nth-child(4) { grid-column: span 1; }
+            .gallery-item:nth-child(7) { grid-row: span 1; }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+            .events-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 70px 0; }
+            .section-title { font-size: 2rem; }
+            .hero { min-height: auto; padding: 120px 0 60px; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-content p { font-size: 0.95rem; }
+            .hero-image img { height: 320px; max-width: 280px; }
+            .about-content .features { grid-template-columns: 1fr; }
+            .treatments-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+            .treatment-card .card-img { height: 180px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+            .gallery-item:nth-child(1) { grid-row: span 1; }
+            .testi-card { min-width: 300px; }
+            .events-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+            .hours-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .floating-social { bottom: 20px; right: 16px; }
+            .floating-social a { width: 46px; height: 46px; font-size: 1.15rem; }
+            .enquiry-tab { font-size: 0.7rem; padding: 16px 10px; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 1.8rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-outline { width: 100%; justify-content: center; text-align: center; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 120px; }
+            .modal-box { padding: 28px 20px; }
+            .mobile-nav { width: 85%; max-width: 300px; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="#" class="logo">AVO<span>CA</span></a>
+            <nav class="nav-desktop">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#treatments">Treatments</a>
+                <a href="#bridal">Bridal</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#events">Events</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn-book" onclick="openModal()">Book Appointment</button>
+            <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileNav()"></div>
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+        <div class="logo">AVO<span>CA</span></div>
+        <button class="mobile-nav-close" id="mobileNavClose" onclick="toggleMobileNav()" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="mobile-nav-body">
+        <a href="#home" onclick="toggleMobileNav()">Home</a>
+        <a href="#about" onclick="toggleMobileNav()">About Us</a>
+        <a href="#treatments" onclick="toggleMobileNav()">Treatments</a>
+        <a href="#bridal" onclick="toggleMobileNav()">Bridal Studio</a>
+        <a href="#gallery" onclick="toggleMobileNav()">Gallery</a>
+        <a href="#testimonials" onclick="toggleMobileNav()">Testimonials</a>
+        <a href="#pricing" onclick="toggleMobileNav()">Pricing</a>
+        <a href="#events" onclick="toggleMobileNav()">Events</a>
+        <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+    </div>
+    <div class="mobile-nav-footer">
+        <button class="btn-book" onclick="openModal();toggleMobileNav();"><i class="fa-solid fa-calendar-check"></i> Book Appointment</button>
+        <div class="mobile-nav-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/918977941414" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-inner">
+            <div class="hero-content fade-up">
+                <div class="section-label">Premium Beauty & Bridal Studio</div>
+                <h1>Discover Your <em>True</em> Elegance</h1>
+                <p>Experience the art of beauty at AVOCA — Jubilee Hills' most exclusive destination for premium skincare, hair styling, spa rituals, and breathtaking bridal transformations.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openModal()"><i class="fa-solid fa-calendar-check"></i> Book Appointment</button>
+                    <a href="#treatments" class="btn-outline">Explore Services</a>
+                </div>
+            </div>
+            <div class="hero-image fade-up" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&h=700&q=80" alt="Bridal Beauty Portrait at AVOCA">
+                <div class="hero-badge">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <div class="rating">4.6</div>
+                    <div class="reviews">204+ Google Reviews</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT US ===== -->
+<section class="section section-pink-light" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image fade-up">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&h=600&q=80" alt="AVOCA Salon Interior">
+                <div class="about-exp">
+                    <div class="num">10+</div>
+                    <div class="txt">Years of Excellence</div>
+                </div>
+            </div>
+            <div class="about-content fade-up" style="transition-delay:0.15s;">
+                <div class="section-label">About Us</div>
+                <h2 class="section-title">Where Beauty Meets <em>Luxury</em></h2>
+                <p class="section-subtitle">Nestled in the heart of Jubilee Hills, Hyderabad, AVOCA is a premium beauty parlour and bridal studio that redefines elegance. Our team of certified beauty artisans combines international techniques with personalized care to deliver results that exceed expectations.</p>
+                <p class="section-subtitle" style="margin-top:16px;">From everyday glam to your most special day, we craft experiences that make every client feel extraordinary. Our state-of-the-art facility, luxurious ambiance, and unwavering commitment to quality have made us the most trusted name in beauty.</p>
+                <div class="features">
+                    <div class="feature-item"><i class="fa-solid fa-award"></i><span>Certified Experts</span></div>
+                    <div class="feature-item"><i class="fa-solid fa-leaf"></i><span>Organic Products</span></div>
+                    <div class="feature-item"><i class="fa-solid fa-spa"></i><span>Luxury Ambiance</span></div>
+                    <div class="feature-item"><i class="fa-solid fa-heart"></i><span>Personalized Care</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TREATMENTS ===== -->
+<section class="section" id="treatments">
+    <div class="container">
+        <div style="text-align:center;" class="fade-up">
+            <div class="section-label" style="justify-content:center;">Our Treatments</div>
+            <h2 class="section-title">Signature <em>Services</em></h2>
+            <p class="section-subtitle" style="margin:0 auto;">Indulge in our curated range of premium beauty treatments designed to rejuvenate, transform, and illuminate your natural beauty.</p>
+        </div>
+        <div class="treatments-grid">
+            <div class="treatment-card fade-up">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&h=350&q=80" alt="Hair Styling at AVOCA"></div>
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-scissors"></i></div>
+                    <h3>Hair Studio</h3>
+                    <p>Precision cuts, vibrant coloring, keratin smoothing, and luxury hair treatments for every occasion.</p>
+                    <a href="#pricing" class="card-link">View Pricing <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="treatment-card fade-up" style="transition-delay:0.1s;">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&h=350&q=80" alt="Skin Care Facial at AVOCA"></div>
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h3>Skin & Facials</h3>
+                    <p>Hydrating facials, anti-aging rituals, chemical peels, and gold-infused glow treatments.</p>
+                    <a href="#pricing" class="card-link">View Pricing <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="treatment-card fade-up" style="transition-delay:0.2s;">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=500&h=350&q=80" alt="Nail Art at AVOCA"></div>
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+                    <h3>Nails & Art</h3>
+                    <p>Gel extensions, intricate nail art, luxury manicures & pedicures with premium lacquers.</p>
+                    <a href="#pricing" class="card-link">View Pricing <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="treatment-card fade-up" style="transition-delay:0.3s;">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=500&h=350&q=80" alt="Body Spa Massage at AVOCA"></div>
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-spa"></i></div>
+                    <h3>Body & Spa</h3>
+                    <p>Aromatherapy massages, body polishing, detox wraps, and holistic wellness rituals.</p>
+                    <a href="#pricing" class="card-link">View Pricing <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BRIDAL STUDIO ===== -->
+<section class="section bridal-section" id="bridal">
+    <div class="container">
+        <div class="bridal-grid">
+            <div class="fade-up">
+                <div class="section-label">Bridal Studio</div>
+                <h2 class="section-title" style="color:var(--white);">Your Dream <em>Bridal</em> Look</h2>
+                <p class="section-subtitle" style="color:rgba(255,255,255,0.6);margin-bottom:32px;">Make your special day unforgettable with AVOCA's exclusive bridal packages. From traditional South Indian to contemporary glam, our bridal artists create looks that leave everyone breathless.</p>
+                <div class="bridal-packages">
+                    <div class="bridal-pkg">
+                        <h4><i class="fa-solid fa-gem"></i> Silver Bridal Package</h4>
+                        <p>Hairstyling, makeup, draping assistance, and pre-bridal skincare session.</p>
+                        <div class="price">₹25,000</div>
+                    </div>
+                    <div class="bridal-pkg">
+                        <h4><i class="fa-solid fa-crown"></i> Gold Bridal Package</h4>
+                        <p>Complete bridal transformation with mehendi, makeup, hair, draping & touch-up kit.</p>
+                        <div class="price">₹45,000</div>
+                    </div>
+                    <div class="bridal-pkg">
+                        <h4><i class="fa-solid fa-star"></i> Platinum Bridal Package</h4>
+                        <p>Full luxury experience — pre-bridal spa, makeup, hair, mehendi, draping, touch-ups & VIP suite.</p>
+                        <div class="price">₹75,000</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bridal-image fade-up" style="transition-delay:0.2s;">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&h=700&q=80" alt="AVOCA Bridal Look">
+                <div class="bridal-overlay-card"><i class="fa-solid fa-heart"></i> Most Loved</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" id="gallery">
+    <div class="container">
+        <div style="text-align:center;" class="fade-up">
+            <div class="section-label" style="justify-content:center;">Our Gallery</div>
+            <h2 class="section-title">Glimpses of <em>Glamour</em></h2>
+            <p class="section-subtitle" style="margin:0 auto;">Explore our stunning transformations, salon ambiance, and the artistry that makes AVOCA the preferred choice.</p>
+        </div>
+        <div class="gallery-grid fade-up" style="transition-delay:0.15s;">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&h=700&q=80" alt="Hair Styling"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=500&h=400&q=80" alt="Beauty Treatment"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&h=400&q=80" alt="Makeup Artistry"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&h=400&q=80" alt="Salon Ambiance"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&h=400&q=80" alt="Facial Treatment"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=500&h=400&q=80" alt="Nail Art"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=500&h=700&q=80" alt="Spa Experience"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&h=400&q=80" alt="Bridal Makeup"></div>
+        </div>
+        <div class="gallery-more fade-up">
+            <button class="btn-primary" id="loadMoreBtn" onclick="loadMoreGallery()"><i class="fa-solid fa-images"></i> Load More</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section section-pink-light" id="testimonials">
+    <div class="container">
+        <div style="text-align:center;" class="fade-up">
+            <div class="section-label" style="justify-content:center;">Testimonials</div>
+            <h2 class="section-title">What Our Clients <em>Say</em></h2>
+            <p class="section-subtitle" style="margin:0 auto;">Rated 4.6★ by 204+ happy clients on Google. Here's what they have to say about their AVOCA experience.</p>
+        </div>
+        <div class="testi-container fade-up" style="transition-delay:0.15s;">
+            <div class="testi-track" id="testiTrack">
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>AVOCA made my wedding day absolutely magical! The bridal makeup was flawless and lasted the entire night. I received so many compliments.</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="Priya Sharma">
+                        <div><div class="name">Priya Sharma</div><div class="role">Bride</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>The best salon in Jubilee Hills, hands down! The keratin treatment transformed my hair completely. The staff is professional and the ambiance is divine.</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&h=100&q=80" alt="Ananya Reddy">
+                        <div><div class="name">Ananya Reddy</div><div class="role">Regular Client</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>I've tried many salons in Hyderabad, but AVOCA is on another level. The facial treatments are incredible — my skin has never looked this good!</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="Meera Kapoor">
+                        <div><div class="name">Meera Kapoor</div><div class="role">Skincare Enthusiast</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>The nail art at AVOCA is absolutely stunning! The attention to detail is remarkable. I always leave feeling like a million bucks.</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="Sneha Iyer">
+                        <div><div class="name">Sneha Iyer</div><div class="role">Nail Art Lover</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>My pre-bridal spa sessions at AVOCA were the best investment. I felt so relaxed and my skin was glowing on my wedding day. Highly recommended!</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=100&h=100&q=80" alt="Divya Nair">
+                        <div><div class="name">Divya Nair</div><div class="role">Bride</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>AVOCA's body massage and polishing treatments are heavenly. The therapists are skilled and the products smell amazing. Pure luxury!</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=100&h=100&q=80" alt="Ritu Verma">
+                        <div><div class="name">Ritu Verma</div><div class="role">Spa Enthusiast</div></div>
+                    </div>
+                </div>
+                <!-- Duplicates for infinite scroll -->
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>AVOCA made my wedding day absolutely magical! The bridal makeup was flawless and lasted the entire night. I received so many compliments.</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="Priya Sharma">
+                        <div><div class="name">Priya Sharma</div><div class="role">Bride</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>The best salon in Jubilee Hills, hands down! The keratin treatment transformed my hair completely. The staff is professional and the ambiance is divine.</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&h=100&q=80" alt="Ananya Reddy">
+                        <div><div class="name">Ananya Reddy</div><div class="role">Regular Client</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>I've tried many salons in Hyderabad, but AVOCA is on another level. The facial treatments are incredible — my skin has never looked this good!</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="Meera Kapoor">
+                        <div><div class="name">Meera Kapoor</div><div class="role">Skincare Enthusiast</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>The nail art at AVOCA is absolutely stunning! The attention to detail is remarkable. I always leave feeling like a million bucks.</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="Sneha Iyer">
+                        <div><div class="name">Sneha Iyer</div><div class="role">Nail Art Lover</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>My pre-bridal spa sessions at AVOCA were the best investment. I felt so relaxed and my skin was glowing on my wedding day. Highly recommended!</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=100&h=100&q=80" alt="Divya Nair">
+                        <div><div class="name">Divya Nair</div><div class="role">Bride</div></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote">"</div>
+                    <p>AVOCA's body massage and polishing treatments are heavenly. The therapists are skilled and the products smell amazing. Pure luxury!</p>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <div class="testi-author">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=100&h=100&q=80" alt="Ritu Verma">
+                        <div><div class="name">Ritu Verma</div><div class="role">Spa Enthusiast</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section" id="pricing">
+    <div class="container">
+        <div style="text-align:center;" class="fade-up">
+            <div class="section-label" style="justify-content:center;">Pricing Plans</div>
+            <h2 class="section-title">Elegant <em>Investments</em></h2>
+            <p class="section-subtitle" style="margin:0 auto;">Transparent pricing for our most popular services. Custom packages available upon consultation.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card fade-up">
+                <div class="icon"><i class="fa-solid fa-scissors"></i></div>
+                <h3>Essential Beauty</h3>
+                <p style="color:var(--gray);font-size:0.85rem;">Perfect for regular beauty maintenance</p>
+                <div class="price-tag">₹2,999 <span>/session</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Haircut & Blow Dry</li>
+                    <li><i class="fa-solid fa-check"></i> Basic Facial</li>
+                    <li><i class="fa-solid fa-check"></i> Manicure & Pedicure</li>
+                    <li><i class="fa-solid fa-check"></i> Threading & Waxing</li>
+                    <li><i class="fa-solid fa-check"></i> Complimentary Beverage</li>
+                </ul>
+                <button class="btn-price" onclick="openModal()">Choose Plan</button>
+            </div>
+            <div class="pricing-card featured fade-up" style="transition-delay:0.1s;">
+                <div class="icon"><i class="fa-solid fa-crown"></i></div>
+                <h3>Luxury Experience</h3>
+                <p style="color:var(--gray);font-size:0.85rem;">Our most popular complete package</p>
+                <div class="price-tag">₹7,999 <span>/session</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Premium Hair Treatment</li>
+                    <li><i class="fa-solid fa-check"></i> Gold Facial & Cleanup</li>
+                    <li><i class="fa-solid fa-check"></i> Gel Nail Extensions</li>
+                    <li><i class="fa-solid fa-check"></i> Full Body Wax & Polish</li>
+                    <li><i class="fa-solid fa-check"></i> Aromatherapy Massage</li>
+                    <li><i class="fa-solid fa-check"></i> VIP Suite Access</li>
+                </ul>
+                <button class="btn-price" onclick="openModal()">Choose Plan</button>
+            </div>
+            <div class="pricing-card fade-up" style="transition-delay:0.2s;">
+                <div class="icon"><i class="fa-solid fa-gem"></i></div>
+                <h3>Bridal Package</h3>
+                <p style="color:var(--gray);font-size:0.85rem;">Complete bridal transformation</p>
+                <div class="price-tag">₹45,000 <span>/package</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Pre-Bridal Spa Sessions</li>
+                    <li><i class="fa-solid fa-check"></i> Bridal Makeup & Hair</li>
+                    <li><i class="fa-solid fa-check"></i> Mehendi Night Look</li>
+                    <li><i class="fa-solid fa-check"></i> Saree/Lehenga Draping</li>
+                    <li><i class="fa-solid fa-check"></i> Touch-Up Kit</li>
+                    <li><i class="fa-solid fa-check"></i> Priority Booking</li>
+                </ul>
+                <button class="btn-price" onclick="openModal()">Choose Plan</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== EVENTS ===== -->
+<section class="section section-pink-light" id="events">
+    <div class="container">
+        <div style="text-align:center;" class="fade-up">
+            <div class="section-label" style="justify-content:center;">Upcoming Events</div>
+            <h2 class="section-title">Masterclasses & <em>Events</em></h2>
+            <p class="section-subtitle" style="margin:0 auto;">Join our exclusive beauty workshops, seasonal events, and special discount celebrations.</p>
+        </div>
+        <div class="events-grid">
+            <div class="event-card fade-up">
+                <div class="event-img">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=500&h=300&q=80" alt="Bridal Makeup Masterclass">
+                    <div class="event-date"><div class="day">15</div><div class="month">Jul</div></div>
+                </div>
+                <div class="event-body">
+                    <span class="event-tag">Masterclass</span>
+                    <h3>Bridal Makeup Masterclass</h3>
+                    <p>Learn professional bridal makeup techniques from our senior artists. Includes hands-on practice and a professional kit.</p>
+                    <div class="event-meta">
+                        <span><i class="fa-solid fa-clock"></i> 10 AM – 4 PM</span>
+                        <span><i class="fa-solid fa-location-dot"></i> AVOCA Studio</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.1s;">
+                <div class="event-img">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=500&h=300&q=80" alt="Summer Glow Festival">
+                    <div class="event-date"><div class="day">22</div><div class="month">Jul</div></div>
+                </div>
+                <div class="event-body">
+                    <span class="event-tag">Seasonal</span>
+                    <h3>Summer Glow Festival</h3>
+                    <p>Up to 40% off on all facials, hair spas, and body treatments. Limited slots available — book now!</p>
+                    <div class="event-meta">
+                        <span><i class="fa-solid fa-clock"></i> All Day</span>
+                        <span><i class="fa-solid fa-tag"></i> 40% Off</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.2s;">
+                <div class="event-img">
+                    <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=500&h=300&q=80" alt="Skincare Workshop">
+                    <div class="event-date"><div class="day">05</div><div class="month">Aug</div></div>
+                </div>
+                <div class="event-body">
+                    <span class="event-tag">Workshop</span>
+                    <h3>Skincare Science Workshop</h3>
+                    <p>Understand your skin type, build the perfect routine, and get a free skin analysis with our dermatologist.</p>
+                    <div class="event-meta">
+                        <span><i class="fa-solid fa-clock"></i> 11 AM – 2 PM</span>
+                        <span><i class="fa-solid fa-location-dot"></i> AVOCA Studio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+    <div class="container">
+        <div style="text-align:center;" class="fade-up">
+            <div class="section-label" style="justify-content:center;">Location & Contact</div>
+            <h2 class="section-title">Visit <em>AVOCA</em></h2>
+            <p class="section-subtitle" style="margin:0 auto;">Find us in the heart of Jubilee Hills, Hyderabad. We'd love to welcome you.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="map-wrapper fade-up">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4!2d78.41!3d17.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb915c5e3e8f45%3A0x5e3e8f45!2sAVOCA%20Beauty%20Salon!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="AVOCA Location Map"></iframe>
+            </div>
+            <div class="contact-info fade-up" style="transition-delay:0.15s;">
+                <div class="contact-item">
+                    <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h4>Our Address</h4>
+                        <p>CBI Colony, Jubilee Hills,<br>Hyderabad, Telangana 500033</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p><a href="tel:08977941414" style="color:var(--pink);">089779 41414</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p><a href="mailto:hello@avoca.in" style="color:var(--pink);">hello@avoca.in</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <h4>Business Hours</h4>
+                        <div class="hours-grid">
+                            <span class="day">Mon – Fri</span><span class="time">10:00 AM – 8:00 PM</span>
+                            <span class="day">Saturday</span><span class="time">9:00 AM – 9:00 PM</span>
+                            <span class="day">Sunday</span><span class="time">10:00 AM – 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">AVO<span>CA</span></div>
+                <p>Premium beauty parlour and bridal studio in Jubilee Hills, Hyderabad. Crafting elegance, one transformation at a time. Experience luxury, experience AVOCA.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/918977941414" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#treatments"><i class="fa-solid fa-chevron-right"></i> Treatments</a></li>
+                    <li><a href="#bridal"><i class="fa-solid fa-chevron-right"></i> Bridal Studio</a></li>
+                    <li><a href="#gallery"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="#pricing"><i class="fa-solid fa-chevron-right"></i> Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#treatments"><i class="fa-solid fa-chevron-right"></i> Hair Styling</a></li>
+                    <li><a href="#treatments"><i class="fa-solid fa-chevron-right"></i> Skin & Facials</a></li>
+                    <li><a href="#treatments"><i class="fa-solid fa-chevron-right"></i> Nail Art</a></li>
+                    <li><a href="#treatments"><i class="fa-solid fa-chevron-right"></i> Body Spa</a></li>
+                    <li><a href="#bridal"><i class="fa-solid fa-chevron-right"></i> Bridal Packages</a></li>
+                    <li><a href="#events"><i class="fa-solid fa-chevron-right"></i> Masterclasses</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>CBI Colony, Jubilee Hills, Hyderabad, Telangana 500033</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p><a href="tel:08977941414" style="color:rgba(255,255,255,0.5);">089779 41414</a></p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p><a href="mailto:hello@avoca.in" style="color:rgba(255,255,255,0.5);">hello@avoca.in</a></p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <p>Mon–Fri: 10AM–8PM<br>Sat: 9AM–9PM | Sun: 10AM–6PM</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 AVOCA Beauty Parlour & Bridal Studio. All Rights Reserved. | Designed by <a href="https://techyora.in/" target="_blank" rel="noopener">Techyora</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== FLOATING SOCIAL ===== -->
+<div class="floating-social">
+    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-ig" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/918977941414" target="_blank" rel="noopener" class="social-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://facebook.com" target="_blank" rel="noopener" class="social-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://youtube.com" target="_blank" rel="noopener" class="social-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+</div>
+
+<!-- ===== FLOATING ENQUIRY TAB ===== -->
+<div class="enquiry-tab" onclick="openModal()">ENQUIRY NOW</div>
+
+<!-- ===== ENQUIRY MODAL ===== -->
+<div class="modal-overlay" id="enquiryModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        <h2>Book an Appointment</h2>
+        <p class="modal-sub">Fill in your details and we'll get back to you within an hour.</p>
+        <form id="enquiryForm" onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label for="fname">Full Name</label>
+                <input type="text" id="fname" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="fphone">Phone Number</label>
+                <input type="tel" id="fphone" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="fservice">Service</label>
+                <select id="fservice" required>
+                    <option value="" disabled selected>Select a service</option>
+                    <option>Hair Styling & Treatment</option>
+                    <option>Skin & Facial Treatment</option>
+                    <option>Nail Art & Extensions</option>
+                    <option>Body Spa & Massage</option>
+                    <option>Bridal Package</option>
+                    <option>Pre-Bridal Session</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="fdate">Preferred Date</label>
+                <input type="date" id="fdate" required>
+            </div>
+            <div class="form-group">
+                <label for="fmsg">Message (Optional)</label>
+                <textarea id="fmsg" placeholder="Any special requests or questions..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Submit Enquiry</button>
+        </form>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Enquiry submitted successfully!</span></div>
+
+<script>
+    // ===== HEADER SCROLL =====
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== MOBILE NAV =====
+    function toggleMobileNav() {
+        const nav = document.getElementById('mobileNav');
+        const overlay = document.getElementById('mobileOverlay');
+        const hamburger = document.getElementById('hamburger');
+        const isOpen = nav.classList.contains('open');
+        nav.classList.toggle('open');
+        overlay.classList.toggle('active');
+        hamburger.classList.toggle('active');
+        document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+
+    // ===== MODAL =====
+    function openModal() {
+        document.getElementById('enquiryModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        document.getElementById('enquiryModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.getElementById('enquiryModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // ===== FORM SUBMIT =====
+    function submitForm(e) {
+        e.preventDefault();
+        closeModal();
+        showToast('Your enquiry has been submitted successfully! We\'ll contact you soon.');
+        document.getElementById('enquiryForm').reset();
+    }
+
+    // ===== TOAST =====
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // ===== LOAD MORE GALLERY =====
+    let galleryLoaded = false;
+    function loadMoreGallery() {
+        if (galleryLoaded) return;
+        galleryLoaded = true;
+        const grid = document.querySelector('.gallery-grid');
+        const extras = [
+            { src: 'https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=500&h=400&q=80', alt: 'Hair Coloring' },
+            { src: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=500&h=400&q=80', alt: 'Spa Relaxation' },
+            { src: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=500&h=700&q=80', alt: 'Bridal Hair' },
+            { src: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&h=400&q=80', alt: 'Salon Decor' },
+            { src: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=500&h=400&q=80', alt: 'Manicure' },
+            { src: 'https://images.unsplash.com/photo-1540555700478-4be289fbec6d?auto=format&fit=crop&w=500&h=400&q=80', alt: 'Massage Therapy' },
+            { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&h=700&q=80', alt: 'Bridal Makeup' },
+            { src: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=500&h=400&q=80', alt: 'Beauty Products' }
+        ];
+        extras.forEach((item, i) => {
+            const el = document.createElement('div');
+            el.className = 'gallery-item fade-up';
+            el.innerHTML = `<img src="${item.src}" alt="${item.alt}">`;
+            grid.appendChild(el);
+            setTimeout(() => el.classList.add('visible'), 100 + i * 80);
+        });
+        document.getElementById('loadMoreBtn').innerHTML = '<i class="fa-solid fa-check"></i> All Loaded';
+        document.getElementById('loadMoreBtn').style.opacity = '0.6';
+        document.getElementById('loadMoreBtn').style.cursor = 'default';
+    }
+
+    // ===== SCROLL ANIMATIONS =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ===== MIN DATE =====
+    const dateInput = document.getElementById('fdate');
+    if (dateInput) {
+        dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+    }
+</script>
+</body>
+</html>
